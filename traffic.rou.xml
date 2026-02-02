@@ -1,0 +1,14 @@
+<routes>
+    <vType id="car" accel="2.6" decel="4.5" length="5" maxSpeed="13"/>
+
+    <!-- Nord vers Sud -->
+    <route id="NS" edges="n_c c_s"/>
+
+    <!-- Ouest vers Est -->
+    <route id="WE" edges="w_c c_e"/>
+
+    <vehicle id="v1" type="car" route="NS" depart="1"/>
+    <vehicle id="v2" type="car" route="WE" depart="2"/>
+    <vehicle id="v3" type="car" route="NS" depart="3"/>
+    <vehicle id="v4" type="car" route="WE" depart="4"/>
+</routes>

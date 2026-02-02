@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-02-02T03:29:52.965850+01:00 by Eclipse SUMO netconvert 1.26.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="carrefour.nod.xml"/>
+        <edge-files value="carrefour.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="carrefour.net.xml"/>
+    </output>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="100.00,100.00" convBoundary="0.00,0.00,200.00,200.00" origBoundary="-100.00,-100.00,100.00,100.00" projParameter="!"/>
+
+    <edge id=":c_0" function="internal">
+        <lane id=":c_0_0" index="0" speed="13.00" length="11.20" shape="98.40,104.00 98.40,92.80"/>
+    </edge>
+    <edge id=":c_1" function="internal">
+        <lane id=":c_1_0" index="0" speed="6.51" length="9.03" shape="98.40,104.00 98.75,101.55 99.80,99.80 101.55,98.75 104.00,98.40"/>
+    </edge>
+    <edge id=":c_2" function="internal">
+        <lane id=":c_2_0" index="0" speed="6.51" length="9.03" shape="92.80,98.40 95.25,98.05 97.00,97.00 98.05,95.25 98.40,92.80"/>
+    </edge>
+    <edge id=":c_3" function="internal">
+        <lane id=":c_3_0" index="0" speed="13.00" length="11.20" shape="92.80,98.40 104.00,98.40"/>
+    </edge>
+
+    <edge id="c_e" from="c" to="e" priority="-1">
+        <lane id="c_e_0" index="0" speed="13.00" length="96.00" shape="104.00,98.40 200.00,98.40"/>
+    </edge>
+    <edge id="c_s" from="c" to="s" priority="-1">
+        <lane id="c_s_0" index="0" speed="13.00" length="92.80" shape="98.40,92.80 98.40,0.00"/>
+    </edge>
+    <edge id="n_c" from="n" to="c" priority="-1">
+        <lane id="n_c_0" index="0" speed="13.00" length="96.00" shape="98.40,200.00 98.40,104.00"/>
+    </edge>
+    <edge id="w_c" from="w" to="c" priority="-1">
+        <lane id="w_c_0" index="0" speed="13.00" length="92.80" shape="0.00,98.40 92.80,98.40"/>
+    </edge>
+
+    <tlLogic id="c" type="static" programID="0" offset="0">
+        <phase duration="42" state="GGrr"/>
+        <phase duration="3"  state="yyrr"/>
+        <phase duration="42" state="rrGG"/>
+        <phase duration="3"  state="rryy"/>
+    </tlLogic>
+
+    <junction id="c" type="traffic_light" x="100.00" y="100.00" incLanes="n_c_0 w_c_0" intLanes=":c_0_0 :c_1_0 :c_2_0 :c_3_0" shape="96.80,104.00 100.00,104.00 100.44,101.78 101.00,101.00 101.78,100.44 102.78,100.11 104.00,100.00 104.00,96.80 101.78,96.36 101.00,95.80 100.44,95.02 100.11,94.02 100.00,92.80 96.80,92.80 96.36,95.02 95.80,95.80 95.02,96.36 94.02,96.69 92.80,96.80 92.80,100.00 95.02,100.44 95.80,101.00 96.36,101.78 96.69,102.78">
+        <request index="0" response="1100" foes="1100" cont="0"/>
+        <request index="1" response="1000" foes="1000" cont="0"/>
+        <request index="2" response="0000" foes="0001" cont="0"/>
+        <request index="3" response="0000" foes="0011" cont="0"/>
+    </junction>
+    <junction id="e" type="dead_end" x="200.00" y="100.00" incLanes="c_e_0" intLanes="" shape="200.00,96.80 200.00,100.00"/>
+    <junction id="n" type="dead_end" x="100.00" y="200.00" incLanes="" intLanes="" shape="100.00,200.00 96.80,200.00"/>
+    <junction id="s" type="dead_end" x="100.00" y="0.00" incLanes="c_s_0" intLanes="" shape="96.80,0.00 100.00,0.00"/>
+    <junction id="w" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,100.00 0.00,96.80"/>
+
+    <connection from="n_c" to="c_s" fromLane="0" toLane="0" via=":c_0_0" tl="c" linkIndex="0" dir="s" state="o"/>
+    <connection from="n_c" to="c_e" fromLane="0" toLane="0" via=":c_1_0" tl="c" linkIndex="1" dir="l" state="o"/>
+    <connection from="w_c" to="c_s" fromLane="0" toLane="0" via=":c_2_0" tl="c" linkIndex="2" dir="r" state="O"/>
+    <connection from="w_c" to="c_e" fromLane="0" toLane="0" via=":c_3_0" tl="c" linkIndex="3" dir="s" state="O"/>
+
+    <connection from=":c_0" to="c_s" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":c_1" to="c_e" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":c_2" to="c_s" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":c_3" to="c_e" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
